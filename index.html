@@ -1,1 +1,282 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باغبان هوشمند دماوند</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f1f7ef;color:#263b2b;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ background:#176b3a;color:white;padding:22px 15px;
+ text-align:center;border-radius:0 0 25px 25px;
+}
+header h2{margin:5px}
+header p{font-size:13px}
+.container{padding:14px;max-width:600px;margin:auto}
+.card{
+ background:white;padding:16px;margin:12px 0;
+ border-radius:15px;box-shadow:0 2px 8px #0001;
+}
+h3{color:#176b3a;margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{
+ background:#e4f2e5;padding:15px;border-radius:12px;
+ text-align:center;font-size:14px
+}
+.stat b{display:block;font-size:21px;color:#176b3a;margin:8px}
+button{
+ background:#21864a;color:white;border:0;
+ padding:12px;border-radius:10px;font-size:14px;
+ cursor:pointer;margin:4px 0;width:100%
+}
+button.secondary{background:#527b5b}
+input,select,textarea{
+ width:100%;padding:12px;margin:7px 0;
+ border:1px solid #ccd9cc;border-radius:9px;
+ font-family:inherit;font-size:14px;background:white
+}
+nav{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:6px;margin:12px 0
+}
+nav button{font-size:12px;padding:12px 3px}
+.section{display:none}
+.section.active{display:block}
+.item{
+ padding:10px;border-bottom:1px solid #eee;
+ font-size:13px;line-height:2
+}
+small{color:#66806b}
+footer{text-align:center;padding:20px;color:#78917b;font-size:12px}
+</style>
+</head>
+<body>
 
+<header>
+<h2>🌳 باغبان هوشمند دماوند</h2>
+<p>سامانه مدیریت هوشمند باغ سیب</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>🌱 وضعیت باغ</h3>
+<div class="grid">
+<div class="stat">مساحت باغ<b>۲۳۰۰ متر</b></div>
+<div class="stat">تعداد ردیف<b>۱۲ ردیف</b></div>
+<div class="stat">نوع محصول<b>سیب گالا</b></div>
+<div class="stat">آبیاری<b>قطره‌ای</b></div>
+</div>
+</div>
+
+<nav>
+<button onclick="show('home')">🏠 خانه</button>
+<button onclick="show('water')">💧 آبیاری</button>
+<button onclick="show('fert')">🌿 کوددهی</button>
+<button onclick="show('spray')">🛡 سمپاشی</button>
+<button onclick="show('records')">📋 سوابق</button>
+<button onclick="show('settings')">⚙️ تنظیمات</button>
+</nav>
+
+<div id="home" class="section active">
+<div class="card">
+<h3>خوش آمدید باغدار عزیز</h3>
+<p>به مدیریت باغ سیب دماوند خوش آمدید.</p>
+<p>اطلاعات باغ و عملیات کشاورزی خود را ثبت کنید.</p>
+<button onclick="show('water')">ثبت آبیاری جدید</button>
+<button onclick="show('fert')">ثبت کوددهی جدید</button>
+<button onclick="show('spray')">ثبت سمپاشی جدید</button>
+</div>
+<div class="card">
+<h3>📌 مشخصات سیستم آبیاری</h3>
+<p>فشار ورودی: ۱.۵ بار</p>
+<p>دبی قطره‌چکان: ۲ لیتر در ساعت</p>
+<p>فاصله قطره‌چکان: ۲۵ سانتی‌متر</p>
+<p>تعداد لوله در هر ردیف: ۲ عدد</p>
+<p>طول لوله: ۶۰ متر</p>
+</div>
+</div>
+
+<div id="water" class="section">
+<div class="card">
+<h3>💧 ثبت آبیاری</h3>
+<label>تاریخ</label>
+<input type="date" id="wdate">
+<label>مدت آبیاری (ساعت)</label>
+<input type="number" id="whours" value="2.5">
+<label>ردیف باغ</label>
+<select id="wrow">
+<option>تمام باغ</option>
+<option>ردیف ۱ تا ۹</option>
+<option>ردیف ۱۰</option>
+<option>ردیف ۱۱</option>
+<option>ردیف ۱۲</option>
+</select>
+<textarea id="wnote" placeholder="توضیحات و وضعیت فشار آب"></textarea>
+<button onclick="save('آبیاری',['wdate','whours','wrow','wnote'])">ذخیره آبیاری</button>
+</div>
+</div>
+
+<div id="fert" class="section">
+<div class="card">
+<h3>🌿 ثبت کوددهی</h3>
+<label>تاریخ</label>
+<input type="date" id="fdate">
+<label>نوع کود</label>
+<input id="fname" placeholder="نام کود">
+<label>مقدار مصرف</label>
+<input id="famount" placeholder="مثلاً ۲ کیلوگرم">
+<label>روش مصرف</label>
+<select id="fmethod">
+<option>کودآبیاری</option>
+<option>محلول‌پاشی</option>
+<option>چالکود</option>
+</select>
+<textarea id="fnote" placeholder="توضیحات"></textarea>
+<button onclick="save('کوددهی',['fdate','fname','famount','fmethod','fnote'])">ذخیره کوددهی</button>
+</div>
+</div>
+
+<div id="spray" class="section">
+<div class="card">
+<h3>🛡 ثبت سمپاشی</h3>
+<label>تاریخ</label>
+<input type="date" id="sdate">
+<label>نام سم</label>
+<input id="sname" placeholder="نام سم">
+<label>مقدار مصرف</label>
+<input id="samount" placeholder="مقدار و واحد">
+<label>هزینه سمپاشی (تومان)</label>
+<input type="number" id="scost">
+<textarea id="snote" placeholder="آفت هدف و توضیحات"></textarea>
+<button onclick="save('سمپاشی',['sdate','sname','samount','scost','snote'])">ذخیره سمپاشی</button>
+</div>
+</div>
+
+<div id="records" class="section">
+<div class="card">
+<h3>📋 سوابق عملیات باغ</h3>
+<div id="list">هنوز اطلاعاتی ثبت نشده است.</div>
+<button class="secondary" onclick="exportData()">📥 پشتیبان اطلاعات</button>
+<button onclick="clearData()" style="background:#b83b32">حذف تمام سوابق</button>
+</div>
+</div>
+
+<div id="settings" class="section">
+<div class="card">
+<h3>⚙️ مشخصات باغ</h3>
+<label>نام باغ</label>
+<input id="orchard" value="باغ سیب دماوند">
+<label>مساحت (متر مربع)</label>
+<input id="area" type="number" value="2300">
+<label>تعداد ردیف</label>
+<input id="rows" type="number" value="12">
+<label>نوع سیب</label>
+<input id="apple" value="گالا و سیب فرانسوی">
+<button onclick="saveSettings()">ذخیره مشخصات</button>
+</div>
+<div class="card">
+<h3>ذخیره‌سازی</h3>
+<p>اطلاعات به صورت محلی در حافظه مرورگر گوشی ذخیره می‌شود.</p>
+</div>
+</div>
+
+</div>
+
+<footer>
+باغبان هوشمند دماوند | نسخه اولیه آفلاین
+</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('.section').forEach(
+ x=>x.classList.remove('active')
+ );
+ document.getElementById(id).classList.add('active');
+ if(id==='records') render();
+}
+function getData(){
+ return JSON.parse(localStorage.getItem('damavandData')||'[]');
+}
+function save(type,ids){
+ let values={};
+ ids.forEach(id=>{
+ values[id]=document.getElementById(id).value;
+ });
+ values.type=type;
+ values.savedAt=new Date().toLocaleString('fa-IR');
+ let data=getData();
+ data.unshift(values);
+ localStorage.setItem('damavandData',JSON.stringify(data));
+ alert('اطلاعات با موفقیت ذخیره شد 🌱');
+ ids.forEach(id=>{
+ let el=document.getElementById(id);
+ if(el.tagName==='TEXTAREA'||el.tagName==='INPUT') {
+ if(el.type!=='date')el.value='';
+ }
+ });
+}
+function render(){
+ let data=getData();
+ let list=document.getElementById('list');
+ if(!data.length){
+ list.innerHTML='هنوز اطلاعاتی ثبت نشده است.';
+ return;
+ }
+ list.innerHTML=data.map((x,i)=>`
+ <div class="item">
+ <b>${x.type}</b><br>
+ ${Object.entries(x).filter(([k])=>k!=='type'&&k!=='savedAt')
+ .map(([k,v])=>v?String(v):'').filter(Boolean).join(' | ')}
+ <br><small>${x.savedAt||''}</small>
+ <button onclick="removeItem(${i})" style="background:#b83b32">حذف این مورد</button>
+ </div>
+ `).join('');
+}
+function removeItem(i){
+ if(confirm('این سابقه حذف شود؟')){
+ let data=getData();
+ data.splice(i,1);
+ localStorage.setItem('damavandData',JSON.stringify(data));
+ render();
+ }
+}
+function clearData(){
+ if(confirm('تمام سوابق حذف شوند؟')){
+ localStorage.removeItem('damavandData');
+ render();
+ }
+}
+function saveSettings(){
+ let s={
+ orchard:document.getElementById('orchard').value,
+ area:document.getElementById('area').value,
+ rows:document.getElementById('rows').value,
+ apple:document.getElementById('apple').value
+ };
+ localStorage.setItem('damavandSettings',JSON.stringify(s));
+ alert('مشخصات باغ ذخیره شد');
+}
+function exportData(){
+ let data={
+ records:getData(),
+ settings:localStorage.getItem('damavandSettings')
+ };
+ let blob=new Blob(
+ [JSON.stringify(data,null,2)],
+ {type:'application/json'}
+ );
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement('a');
+ a.href=url;
+ a.download='damavand-backup.json';
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
